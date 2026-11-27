@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="Dali Kaon">
+  <title>Dali Kaon</title>
+  <image href="dali-mascot.svg" x="0" y="10" width="220" height="200"/>
+  <text x="232" y="128" font-family="Fredoka, 'Baloo 2', 'Arial Rounded MT Bold', sans-serif" font-weight="700" font-size="96" fill="#2A1A12">Dali <tspan fill="#E2412F">Kaon</tspan></text>
+  <text x="236" y="176" font-family="Nunito, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="28" fill="#7A5A48" letter-spacing="1">DALI, KAON NA! · MALAYBALAY</text>
+</svg>

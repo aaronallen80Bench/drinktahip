@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dali Kaon · Food delivery in Malaybalay</title>
+<meta name="description" content="Dali, kaon na! Order from Malaybalay kitchens and home cooks, delivered by local riders who keep 100% of the delivery fee and tips.">
+<link rel="icon" href="/delivery/brand/dali-mascot.svg" type="image/svg+xml">
+<meta name="theme-color" content="#EF7D12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Dali Kaon demo: one phone-sized app with three sides (customer, seller, rider) sharing one order book. */
+:root{
+  --bg:#FFF8EC; --card:#FFFFFF; --ink:#2A1A12; --muted:#7A5A48; --line:#F0E2CC;
+  --brand:#E2412F; --brand-ink:#FFFFFF; --brand-soft:#FFE6DF; --sun:#E8A100; --sun-soft:#FFF0C7;
+  --red:#C9371F; --gcash:#0B5FFF; --go:#2E8B57; --go-soft:#DDF3E6;
+  --display:"Fredoka","Baloo 2",system-ui,sans-serif; --body:"Nunito","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1A1210; --card:#251A16; --ink:#FFF3E6; --muted:#C8A994; --line:#3A2A23; --brand:#FF6A55; --brand-ink:#1A1210;
+  --brand-soft:#3D1F19; --sun:#FFC23D; --sun-soft:#3A2C10; --red:#FF7A66; --gcash:#6E98FF; --go:#5FD08E; --go-soft:#173A27;}}
+:root[data-theme="dark"]{--bg:#1A1210; --card:#251A16; --ink:#FFF3E6; --muted:#C8A994; --line:#3A2A23; --brand:#FF6A55; --brand-ink:#1A1210;
+  --brand-soft:#3D1F19; --sun:#FFC23D; --sun-soft:#3A2C10; --red:#FF7A66; --gcash:#6E98FF; --go:#5FD08E; --go-soft:#173A27;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+body{padding:0 max(16px,env(safe-area-inset-left)) 90px}
+.wrap{max-width:560px;margin:0 auto}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--display);font-weight:700;font-size:30px;color:var(--ink);line-height:1;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo .mascot{width:50px;height:48px;display:inline-block}
+.mascot svg{width:100%;height:100%;display:block}
+.logo .k{color:var(--brand)}
+.hero{display:flex;align-items:center;gap:12px;background:var(--sun-soft);border-radius:18px;padding:12px 14px;margin:14px 0 4px}
+.hero .mascot{width:96px;height:92px;flex:none;display:inline-block}
+.hero b{font-family:var(--display);font-size:20px;font-weight:700;display:block;line-height:1.1}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0}
+.clock{font-size:12px;color:var(--muted);text-align:right}
+.roles{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+.roles .in{display:flex;gap:6px;max-width:560px;width:100%}
+.roles button{flex:1;border:0;background:transparent;color:var(--muted);font:600 13px var(--body);padding:8px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.roles button b{font-size:18px}
+.roles button.on{background:var(--brand-soft);color:var(--brand)}
+.badge{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;margin-left:4px}
+h2{font-family:var(--display);font-weight:700;font-size:22px;margin:18px 0 8px}
+h3{font-family:var(--display);font-weight:600;font-size:18px;margin:0}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.seller{display:flex;gap:12px;align-items:center;cursor:pointer}
+.seller .em{width:54px;height:54px;border-radius:14px;background:var(--sun-soft);display:grid;place-items:center;font-size:28px;flex:none}
+.seller .info{flex:1;min-width:0}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+.pill.open{background:var(--go-soft);color:var(--go)}
+.pill.closed{background:var(--line);color:var(--muted)}
+.pill.late{background:var(--sun-soft);color:#9A5B00}
+:root[data-theme="dark"] .pill.late{color:var(--sun)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill.late{color:var(--sun)}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button,.btn{border:0;border-radius:12px;font:700 15px var(--body);cursor:pointer}
+.qty button{width:32px;height:32px;background:var(--brand-soft);color:var(--brand);font-size:18px}
+.btn{width:100%;padding:14px;background:var(--brand);color:var(--brand-ink);font-size:16px}
+.btn.gcash{background:var(--gcash);color:#fff}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.small{width:auto;padding:9px 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.money{font-variant-numeric:tabular-nums}
+.sum .row{padding:3px 0}
+.sum .row.total{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700;font-size:17px}
+.tips{display:flex;gap:6px}
+.tips button{flex:1;padding:9px 0;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--body);cursor:pointer}
+.tips button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+input,textarea,select{width:100%;font:15px var(--body);padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 5px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:16px;font-weight:700;font-size:17px;cursor:pointer;border:0;width:100%;font-family:var(--body)}
+.toggle.off{background:var(--line);color:var(--ink)}
+.toggle.on{background:var(--go);color:#fff}
+.steps{display:flex;gap:4px;margin:10px 0}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.done{background:var(--brand)}
+.qr{width:180px;height:180px;margin:12px auto;border-radius:12px;background:
+  conic-gradient(from 90deg at 50% 50%,#000 0 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/22px 22px;border:10px solid #fff;outline:1px solid var(--line)}
+.note{font-size:13px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--brand-soft);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:20px;font-family:var(--display)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.back{background:none;border:0;color:var(--brand);font:600 14px var(--body);padding:12px 0 0;cursor:pointer}
+.tag{font-size:12px;color:var(--muted)}
+.demo{background:var(--sun-soft);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* ---- Color schemes (switch at the bottom of the page) ---- */
+:root{--m-main:#E2412F;--m-acc:#FFC23D}
+:root[data-scheme="dahon"]{--bg:#F4F9EF;--line:#DCE8D6;--ink:#1D2A1F;--muted:#5C6E5F;--brand:#2F8F4E;--brand-soft:#E0F1E5;--sun:#B97800;--sun-soft:#FFF1CF;--go:#2F8F4E;--go-soft:#E0F1E5;--m-main:#2F8F4E;--m-acc:#FFB627}
+:root[data-scheme="mangga"]{--bg:#FFF8EE;--line:#F2E1C8;--ink:#2B1C0E;--muted:#7D604A;--brand:#EF7D12;--brand-soft:#FFE9D2;--sun:#A87400;--sun-soft:#FFF3C4;--go:#138A7E;--go-soft:#D7F1EE;--m-main:#EF7D12;--m-acc:#FFD23F}
+:root[data-scheme="ube"]{--bg:#F8F4FC;--line:#E6DCF2;--ink:#23173A;--muted:#6E5F86;--brand:#6B3FA0;--brand-soft:#ECE2F7;--sun:#A87C00;--sun-soft:#FFF4CC;--go:#2E8B57;--go-soft:#DDF3E6;--m-main:#6B3FA0;--m-acc:#FFC93C}
+:root[data-scheme="dagat"]{--bg:#F1F7FB;--line:#D9E6F0;--ink:#12263A;--muted:#566B80;--brand:#1F6FB2;--brand-soft:#DDEBF7;--sun:#C9561F;--sun-soft:#FFE5D9;--go:#2E8B57;--go-soft:#DDF3E6;--m-main:#1F6FB2;--m-acc:#FF8A5B}
+@media (prefers-color-scheme: dark){
+  :root[data-scheme="dahon"]:not([data-theme="light"]){--bg:#101A13;--card:#18241B;--line:#26362A;--ink:#EEF6EF;--muted:#A2B8A6;--brand:#5FCB82;--brand-ink:#0E1A12;--brand-soft:#1C3A26;--sun-soft:#3A2C10}
+  :root[data-scheme="mangga"]:not([data-theme="light"]){--bg:#1A130C;--card:#241A10;--line:#3A2A1A;--ink:#FFF3E3;--muted:#CCAE8E;--brand:#FF9F45;--brand-ink:#1A130C;--brand-soft:#3D2810;--sun-soft:#3A2C10}
+  :root[data-scheme="ube"]:not([data-theme="light"]){--bg:#15101D;--card:#1F1829;--line:#33284A;--ink:#F3EEFA;--muted:#B7A8CC;--brand:#B48CE8;--brand-ink:#15101D;--brand-soft:#2E2244;--sun-soft:#3A2C10}
+  :root[data-scheme="dagat"]:not([data-theme="light"]){--bg:#0E1620;--card:#152230;--line:#24364A;--ink:#EDF4FA;--muted:#9FB4C8;--brand:#6FB0EC;--brand-ink:#0E1620;--brand-soft:#1A3550;--sun-soft:#3A2418}
+}
+.looks{margin:26px 0 8px;padding:12px;border:1px dashed var(--line);border-radius:14px}
+.looks .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.looks button{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:700 13px var(--body);cursor:pointer}
+.looks button.on{border-color:var(--brand)}
+.looks i{width:14px;height:14px;border-radius:50%;display:inline-block}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/delivery/"><span class="mascot" aria-hidden="true"></span><span>Dali <span class="k">Kaon</span><small>Dali, kaon na! · Malaybalay</small></span></a>
+    <div class="clock"><span id="clock"></span><br><span id="conn" class="tag"></span></div>
+  </header>
+  <main id="view"></main>
+</div>
+<nav class="roles"><div class="in">
+  <button data-role="customer"><b>🍲</b>Customer</button>
+  <button data-role="seller"><b>🧑‍🍳</b>Seller<span id="sbadge"></span></button>
+  <button data-role="rider"><b>🛵</b>Rider<span id="rbadge"></span></button>
+  <button data-role="boss"><b>📊</b>Dali</button>
+</div></nav>
+
+<script>
+// ---------- Demo data (sample menus; real ones come from each seller) ----------
+// Approximate map points (lat, lng). Real ones get set when each seller signs up.
+const PLACES = {
+  'Poblacion (Centro)':[8.1575,125.1277], 'Sumpong':[8.1677,125.1283], 'Casisang':[8.1335,125.1185],
+  'San Jose':[8.1445,125.1450], 'Kalasungay':[8.1735,125.1050], 'Impalambong':[8.2050,125.1050],
+  'Aglayan':[8.0680,125.1150], 'Dalwangan':[8.2000,125.0800]
+};
+const SELLERS = [
+  {id:'test', name:'Test Kusina (sample)', em:'🧪', area:'Casisang, Sayre Highway (test listing)', at:[8.1310,125.1205], hours:[[8,24],[0,2]], disc:.15,
+   menu:[['Hotsilog',99,'Hotdog, garlic rice, sunny side up egg','/delivery/img/test-hotsilog.jpg'],
+         ['Siomaisilog',99,'Siomai, garlic rice, sunny side up egg','/delivery/img/test-siomaisilog.jpg'],
+         ['Samyang Combo #1',159,'Cheese sauce, seasoned seaweed, spam, boiled egg','/delivery/img/test-combo1.jpg'],
+         ['Samyang Combo #2',140,'Cheese sauce','/delivery/img/test-combo2.jpg'],
+         ['Samyang Combo #3',179,'Sliced cheese, cheese sauce, spam, sunny side up egg, seaweed','/delivery/img/test-combo3.jpg'],
+         ['Samyang Combo #4',185,'Cheese sauce, boiled egg, sausage','/delivery/img/test-combo4.jpg']]},
+  {id:'jaybee', name:'Jaybee Foods', em:'🍜', area:'Casisang, atbang New City Hall', at:[8.1300,125.1160], hours:[[0,24]], disc:.15,
+   menu:[['Batchoy',85],['RM (ramen)',95],['Silog meal',110],['Pancit canton',90]]},
+  {id:'mitsaida', name:'Mitsaida', em:'🍛', area:'Casisang, beside BUSECO', at:[8.1305,125.1200], hours:[[8,24],[0,2]], disc:.15,
+   menu:[['Garlic fried rice + egg',75],['Carbonara',120],['Chicken pastil',65],['Iced tea',35]]},
+  {id:'mrp', name:'Mr. P', em:'🍗', area:'Malaybalay', at:[8.1590,125.1265], hours:[[8.5,24],[0,3]], disc:.12,
+   menu:[['Kawaling sisig',165],['Flavored wings (6)',185],['Lomi',95],['Neapolitan pizza',320]]},
+  {id:'mchickn', name:"MChick'n", em:'🐔', area:'Malaybalay', at:[8.1570,125.1300], hours:[[11,22]], disc:.15,
+   menu:[['Fried chicken 2pc',145],['Chicken burger',99],['Fries',55]]},
+  {id:'lola', name:"Lola Nena's Lutong Bahay", em:'🥘', area:'Sumpong (home cook)', at:[8.1680,125.1290], hours:[[10,20]], disc:.20,
+   menu:[['Adobo + rice',90],['Sinigang na baboy',120],['Bulad + rice',70],['Turon (3)',30]]},
+  {id:'jollibee', name:'Jollibee Malaybalay', em:'🐝', area:'Poblacion, Malaybalay', at:[8.1580,125.1280], hours:[[7,22]], buy:true, markup:.20,
+   menu:[['Chickenjoy 1pc with rice',99,'Crispy fried chicken, rice and gravy','/delivery/img/ff-chicken-1pc.jpg'],
+         ['Jolly Spaghetti',70,'Sweet-style spaghetti with hotdog slices and cheese','/delivery/img/ff-spaghetti.jpg'],
+         ['Yumburger',45,'Classic beef burger','/delivery/img/ff-burger.jpg'],
+         ['Peach Mango Pie',45,'Crispy pie with peach mango filling','/delivery/img/ff-peach-pie.jpg']]},
+  // ---- From Valencia (Robinsons Place Valencia + Sayre Highway). Delivered INTO Malaybalay only. ----
+  // Not partners yet: the rider buys at the counter. Prices are counter-price estimates from 2026 delivery-app
+  // listings; fix them in Seller > My menu (owner PIN) after the first real order. Items marked out:true have no price yet.
+  {id:'mcdo-valencia', name:"McDonald's · Robinsons Valencia", em:'🍔', area:'Robinsons Place Valencia', at:[7.9047,125.0933], hours:[[0,24]], buy:true, markup:.20,
+   menu:[['Big Mac',169,'Two beef patties, special sauce, lettuce, cheese, pickles','/delivery/img/ff-big-burger.jpg'],
+         ['Chicken McDo 1pc with rice',115,'Crispy fried chicken with rice','/delivery/img/ff-chicken-rice.jpg'],
+         ['McSpaghetti',75,'Spaghetti with sweet-style sauce','/delivery/img/ff-spaghetti.jpg'],
+         ['Fries (Medium)',80,'Golden fries','/delivery/img/ff-fries.jpg']]},
+  {id:'kfc-valencia', name:'KFC · Robinsons Valencia', em:'🍗', area:'Robinsons Place Valencia', at:[7.9047,125.0933], hours:[[10,21]], buy:true, markup:.20,
+   menu:[['1-pc Chicken with rice',110,'Original Recipe chicken, rice and gravy','/delivery/img/ff-chicken-1pc.jpg'],
+         ['Match-Ups combo',90,'Build-your-own value combo'],
+         ['Ala King Rice Bowl meal',220,'Chicken ala king over rice'],
+         ['6-pc Bucket combo',725,'Six pieces of chicken with sides','/delivery/img/ff-chicken-rice.jpg']]},
+  {id:'shakeys-valencia', name:"Shakey's · Robinsons Valencia", em:'🍕', area:'Robinsons Place Valencia', at:[7.9047,125.0933], hours:[[10,21]], buy:true, markup:.20,
+   menu:[['Bunch of Lunch',229,'Pizza, Chicken N Mojos, pasta and garlic bread (lunch hours)'],
+         ["Mojos 'N' Dip",255,'Shakey\'s famous potato mojos with dip'],
+         ["Chicken 'N' Mojos Solo Pack",625,'3 pieces of chicken with mojos']]},
+  {id:'maxs-valencia', name:"Max's · Robinsons Valencia", em:'🍗', area:'Robinsons Place Valencia', at:[7.9047,125.0933], hours:[[10,21]], buy:true, markup:.20,
+   menu:[["Spring Fried Chicken",355,"Max's sarap-to-the-bones fried chicken, spring size",'/delivery/img/ff-chicken-1pc.jpg'],
+         ["Regular Fried Chicken",426,"Max's fried chicken, regular size",'/delivery/img/ff-chicken-rice.jpg']]},
+  {id:'kenny-valencia', name:'Kenny Rogers · Robinsons Valencia', em:'🍗', area:'Robinsons Place Valencia', at:[7.9047,125.0933], hours:[[10,21]], buy:true, markup:.20,
+   menu:[['Classic Roasted Chicken',235,'Roasted chicken with rice and a side'],
+         ['Solo B Roasted Chicken',340,'Quarter roasted chicken with two sides'],
+         ['Chicken Noodle Soup',80,'Warm chicken soup'],
+         ['Corn Muffins (box of 6)',110,'Kenny\'s sweet corn muffins']]},
+  {id:'panagatan', name:'Panagatan Restaurant · Robinsons Valencia', em:'🦐', area:'Robinsons Place Valencia (ground floor)', at:[7.9047,125.0933], hours:[[10,21]], buy:true, markup:.20,
+   menu:[['Kinilaw',0,'Price coming soon'],['Chicken Binakol',0,'Price coming soon'],['Crispy Pata',0,'Price coming soon']]},
+  {id:'roadhouse', name:'Roadhouse Cafe', em:'🍽️', area:'Sayre Highway, Valencia City', at:[7.9200,125.0900], hours:[[10,22]], buy:true, markup:.20,
+   menu:[['Roadhouse Halo-Halo',0,'Price coming soon'],['Sizzling Brownie Ala Mode',0,'Price coming soon'],['Tropical Fruit Salad',0,'Price coming soon']]},
+  // Our own little stock at the house. Riders grab it on the way; only for nearby addresses.
+  {id:'store', name:'Dali Tindahan', em:'🛒', area:'Our house, Casisang (stock on hand)', at:[8.1320,125.1200], hours:[[6,24]], disc:0, store:true, maxKm:6,
+   menu:[['Kopiko 3-in-1 (sachet)',10],['Nescafé Original stick',9],['Great Taste White',10],['Milo sachet',12],['Piattos',22],['Nova',22],
+         ['Chippy',15],['Skyflakes',9],['Lucky Me Pancit Canton',18],['Coke Mismo',20],['C2 Green Tea',25],['Mineral water 500ml',15]]},
+];
+// ---------- Distance → delivery fee (100% to the rider) ----------
+const ROAD = 1.3;            // roads are longer than a straight line
+const HOT_MINUTES = 25;
+const HOUSE_STOP = 30;
+const CASH_MAX = 500;
+const PAYOUT_TIME = '9:00 PM';  // sellers are paid once a day, by GCash, for everything since the last payout
+const wa = ph => { const d = (ph||'').replace(/\D/g,''); return 'https://wa.me/' + (d.startsWith('0') ? '63' + d.slice(1) : d); };        // cash orders only up to this total      // extra to the rider when a restaurant order also picks up from our house      // past this, warn that hot food won't arrive hot
+function km(a,b){ const R=6371, r=x=>x*Math.PI/180, dLa=r(b[0]-a[0]), dLo=r(b[1]-a[1]);
+  const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h))*ROAD; }
+function trip(s){ const d = km(s.at, PLACES[S.place]);
+  const mins = Math.round(d <= 8 ? 5 + d*2.2 : 5 + 8*2.2 + (d-8)*1.4);   // town ~27 km/h, highway ~43 km/h
+  const fee = Math.max(20, Math.round((20 + 7*Math.max(0, d-1))/5)*5); return {km:d, mins, fee}; }
+function hotWarn(tr){ return tr.mins > HOT_MINUTES; }
+const shown = (s,p) => s.buy ? Math.round(p*(1+s.markup)) : p;
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+// Each seller's live menu: what they edit is exactly what customers see.
+function menuOf(s){ if (!S.menus[s.id]) S.menus[s.id] = s.menu.map(([n,p,d,img],i)=>({id:s.id+'-'+i, n, p, d:d||'', out:!p, img:img||''})); return S.menus[s.id]; }
+// ---------- Look: mascot + color scheme ----------
+const SCHEMES = [['sili','Sili','#E2412F','#FFC23D'],['dahon','Dahon','#2F8F4E','#FFB627'],['mangga','Mangga','#EF7D12','#FFD23F'],['ube','Ube','#6B3FA0','#FFC93C'],['dagat','Dagat','#1F6FB2','#FF8A5B']];
+function setScheme(id){ document.documentElement.dataset.scheme = id; try { localStorage.setItem('dk-scheme', id); } catch(e){} render(); }
+document.documentElement.dataset.scheme = 'mangga';   // chosen look: Mangga
+const looksBar = () => `<div class="looks"><b>Try a look</b> <span class="tag">(test only: pick the colors you like)</span><div class="chips">${SCHEMES.map(([id,n,a,b])=>`<button class="${(document.documentElement.dataset.scheme||'sili')===id?'on':''}" onclick="setScheme('${id}')"><i style="background:linear-gradient(90deg,${a} 50%,${b} 50%)"></i>${n}</button>`).join('')}</div></div>`;
+let MASCOT = '';
+fetch('/delivery/brand/dali-mascot.svg').then(r=>r.text()).then(x=>{ MASCOT = x; paintMascots(); }).catch(()=>{});
+function paintMascots(){ if (MASCOT) document.querySelectorAll('.mascot:empty').forEach(el=>el.innerHTML = MASCOT); }
+// ---------- Order chat: customer <-> rider (kitchen and owner can join) ----------
+const WHO = {customer:'Customer', rider:'Rider', kitchen:'Kitchen', owner:'Dali Kaon', system:'Dali Kaon'};
+function chatBox(o){
+  const msgs = (o.chat||[]).slice(-12);
+  return `<div class="card" style="background:var(--bg)"><b>Messages</b>
+    ${msgs.map(m=>`<div style="margin-top:6px"><span class="tag"><b>${WHO[m.from]||m.from}${m.name?' · '+esc(m.name):''}</b> · ${new Date(m.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Manila'})}</span><div>${esc(m.text)}</div></div>`).join('') || '<div class="tag" style="margin-top:4px">No messages yet.</div>'}
+    <div class="row" style="gap:6px;margin-top:8px"><input id="msg-${o.id}" placeholder="Type a message" onkeydown="if(event.key==='Enter')sendChat('${o.id}')"><button class="btn small" onclick="sendChat('${o.id}')">Send</button></div></div>`;
+}
+async function sendChat(id){ const el = document.getElementById('msg-'+id); const v = (el?.value||'').trim(); if (!v) return; el.value=''; el.blur(); await act({type:'chat.send', id, text:v}); }
+const contact = ph => ph ? `<div class="row" style="gap:6px;margin-top:8px">
+  <a class="btn small ghost" style="flex:1;text-align:center;text-decoration:none" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>
+  <a class="btn small ghost" style="flex:1;text-align:center;text-decoration:none" href="sms:${esc(ph.replace(/[^\d+]/g,''))}">Text</a>
+  <a class="btn small ghost" style="flex:1;text-align:center;text-decoration:none" href="${wa(ph)}" target="_blank" rel="noopener">WhatsApp</a></div>` : '';
+const itemsWithOut = (o, canMark) => o.items.map((it,i)=>`<div class="row" style="padding:3px 0"><span style="${it[4]==='out'?'text-decoration:line-through;opacity:.55':''}">${it[2]} × ${esc(it[0])}</span>
+  ${it[4]==='out' ? '<span class="tag">not available</span>' : canMark ? `<button class="btn small ghost" style="padding:5px 10px;font-size:12px" onclick="if(confirm('Mark ${esc(it[0])} as not available? The customer is told and refunded for it.')) act({type:'item.unavail', id:'${o.id}', index:${i}})">Not available</button>` : ''}</div>`).join('');
+const QR = '/delivery/pay-qr.jpg';   // TEST: a personal GCash QR during testing (not included in this repo). Swap for the business QR later.
+const qrBox = (amount, ref) => `<div class="card" style="text-align:center"><h3>Send ${PESO(amount)} by GCash</h3>
+  <img src="${QR}" alt="GCash QR code" style="width:220px;max-width:80%;margin:10px auto;display:block;border-radius:12px" onerror="this.outerHTML='<p class=note>(GCash QR not added yet)</p>'">
+  <p class="note">Scan with GCash, send exactly <b>${PESO(amount)}</b>, and type <b>${ref}</b> in the message. We confirm it within a few minutes.</p></div>`;
+const PESO = n => '₱' + (Math.round(n*100)/100).toLocaleString('en-PH',{minimumFractionDigits:0,maximumFractionDigits:2});
+
+// ---------- Shared state (localStorage so all three sides see the same orders) ----------
+const KEY = 'hatod-test-v1';
+const SHARED = ['orders','menus','closed','info','me'];   // these come from the server, never from this phone
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+let S = Object.assign({cart:{}, cartSeller:null, tip:20, riderOn:false, riderName:'', sellerAs:'jaybee',
+  role:'customer', open:null, addr:'', note:'', place:'Casisang', sellerTab:'orders', addons:{}, phone:'',
+  pins:{seller:'', rider:'', boss:''}, myOrders:[], confirmed:{}, tax:{mode:'nonvat', fee:0, wh:false}}, load(), {orders:[], menus:{}, closed:{}, info:{}, me:{}});
+function save(){ try { const o = {}; for (const k in S) if (!SHARED.includes(k)) o[k] = S[k]; localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+
+// ---------- Talking to the server (drinktahip.com/api/hatod) ----------
+const API = '/api/hatod';
+const pinFor = () => S.role==='customer' ? '' : (S.pins[S.role] || '');
+let MENU_DIRTY = 0, syncing = false;
+function editing(){ const a = document.activeElement; return a && ['INPUT','TEXTAREA','SELECT'].includes(a.tagName); }
+async function sync(force){
+  if (syncing) return; syncing = true;
+  try {
+    const r = await fetch(API + '/state?mine=' + encodeURIComponent(S.myOrders.slice(-20).join(',')), {headers:{'x-hatod-pin': pinFor()}});
+    const d = await r.json().catch(()=>({}));
+    if (r.status === 401){ S.pins[S.role] = ''; save(); conn('Wrong PIN'); }
+    else if (!r.ok){ conn(d.error || 'Server problem'); }
+    else {
+      const keepMenu = Date.now() - MENU_DIRTY < 8000 ? S.menus[S.sellerAs] : null;
+      S.orders = d.orders || []; S.menus = d.menus || {}; S.closed = d.closed || {}; S.info = d.info || {}; S.me = d.me || {};
+      if (keepMenu) S.menus[S.sellerAs] = keepMenu;
+      if (S.me.rider) S.riderName = S.me.rider;
+      if (S.me.seller) S.sellerAs = S.me.seller;
+      conn('');
+    }
+  } catch(e){ conn('Offline · retrying'); }
+  syncing = false;
+  if (force || !editing()) render();
+}
+function conn(msg){ const el = document.getElementById('conn'); if (el) el.textContent = msg; }
+async function act(body){
+  try {
+    const r = await fetch(API + '/act', {method:'POST', headers:{'content-type':'application/json','x-hatod-pin': pinFor()}, body: JSON.stringify(body)});
+    const d = await r.json().catch(()=>({}));
+    if (!r.ok){ alert(d.error || 'Something went wrong. Try again.'); return null; }
+    await sync(true); return d;
+  } catch(e){ alert('No connection. Try again.'); return null; }
+}
+setInterval(()=>sync(false), 4000);
+
+// ---------- Time (Manila) ----------
+function manila(){ const d = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'})); return d; }
+function isOpen(s){ if (S.closed[s.id]) return false; const d = manila(), h = d.getHours() + d.getMinutes()/60;
+  return s.hours.some(([a,b]) => h >= a && h < b); }
+function hoursText(s){ if (s.hours.length===1 && s.hours[0][0]===0 && s.hours[0][1]===24) return 'Open 24/7';
+  const f = x => { const H=Math.floor(x)%24, M=Math.round((x%1)*60); const ap=H<12?'AM':'PM'; const h12=((H+11)%12)+1; return h12+(M?':'+String(M).padStart(2,'0'):'')+' '+ap; };
+  if (s.hours.length===2 && s.hours[0][1]===24 && s.hours[1][0]===0) return f(s.hours[0][0]) + ' – ' + f(s.hours[1][1]);  // past midnight
+  return f(s.hours[0][0]) + ' – ' + f(s.hours[0][1]); }
+function tick(){ document.getElementById('clock').textContent = manila().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}) + ' in Malaybalay'; }
+setInterval(tick, 20000); tick();
+
+// ---------- Money: your model ----------
+// Cash orders: a rider first sends everything that isn't theirs (seller + Dali Kaon) by GCash,
+// then collects the full amount in cash from the customer. For "we buy it for you" places the
+// rider pays the counter in person, so they send only Dali Kaon's part.
+function prepay(o){ const t = totals(o), s = SELLERS.find(x=>x.id===o.seller); return s.buy ? t.hatod : t.total - t.rider; }
+// What Dali Kaon really keeps after payment fees and tax. Menu prices already include 12% VAT
+// (restaurants handle their own VAT). Our tax is on OUR income only (discount + markup + store sales):
+//   not VAT-registered (under ₱3M a year): 3% percentage tax on gross receipts
+//   VAT-registered: 12% VAT inside our income (income × 12/112)
+// Payment fee: what the payment company charges on money passing through it (0 while testing with a personal GCash).
+// Optional: 0.5% withheld from restaurant payouts (BIR e-marketplace rule, RR 16-2023); confirm with an accountant.
+function money(o){ const t = totals(o), cfg = S.tax || {mode:'nonvat', fee:0, wh:false};
+  const through = o.pay === 'cash' ? (o.prepaid || (t.total - t.rider)) : t.total;
+  const fee = through * (+cfg.fee || 0) / 100;
+  const tax = cfg.mode === 'vat' ? t.hatod * 12 / 112 : t.hatod * 0.03;
+  const wh = cfg.wh ? t.sellerGets * 0.005 : 0;
+  return {...t, payFee: fee, tax, wh, sellerNet: t.sellerGets - wh, net: t.hatod - fee - tax}; }
+const live = o => o.items.filter(it=>it[4]!=='out');
+function totals(o){ const main = live(o).reduce((a,[n,p,q])=>a+p*q,0); const extras = (o.extras||[]).reduce((a,[n,p,q])=>a+p*q,0);
+  const sub = main + extras; const seller = SELLERS.find(s=>s.id===o.seller);
+  // Partner: seller gets menu price less their discount. Dali Tindahan: our stock, we keep it.
+  // Non-partner ("we buy it for you"): rider pays the counter price; customer pays +20%; we keep the markup.
+  const cost = live(o).reduce((a,it)=>a+(it[3]??it[1])*it[2],0);
+  const sellerGets = seller.store ? 0 : seller.buy ? cost : main*(1-seller.disc);   // house add-ons (extras) stay with Dali Kaon
+  const fee = o.fee || 0; return {sub, main, fee, tip:o.tip, total:sub+fee+o.tip, sellerGets, hatod:sub-sellerGets, rider:fee+o.tip}; }
+
+// ---------- Views ----------
+const V = document.getElementById('view');
+function render(){
+  document.querySelectorAll('.roles button').forEach(b => b.classList.toggle('on', b.dataset.role===S.role));
+  const newForSeller = S.orders.filter(o=>o.status==='paid' && o.seller===S.sellerAs).length;
+  const forRiders = S.orders.filter(o=>(o.status==='ready' && !o.rider) || o.status==='cashwait').length;
+  document.getElementById('sbadge').innerHTML = newForSeller ? `<span class="badge">${newForSeller}</span>` : '';
+  document.getElementById('rbadge').innerHTML = forRiders && S.riderOn ? `<span class="badge">${forRiders}</span>` : '';
+  if (S.role !== 'customer' && !S.pins[S.role]) { pinScreen(); } else { ({customer, seller, rider, boss})[S.role](); }
+  paintMascots();   // (color picker removed: Mangga chosen)
+}
+function pinScreen(){
+  const who = {seller:'restaurant', rider:'rider', boss:'Dali Kaon owner'}[S.role];
+  V.innerHTML = `<h2>Enter your ${who} PIN</h2><p class="note">Dali Kaon gave you a PIN. You only enter it once on this phone.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" style="font-size:22px;letter-spacing:.3em;text-align:center">
+    <button class="btn" style="margin-top:10px" onclick="S.pins[S.role]=document.getElementById('pin').value.trim();save();sync(true)">Continue</button>`;
+}
+document.querySelectorAll('.roles button').forEach(b => b.onclick = () => { S.role=b.dataset.role; S.open=null; save(); render(); scrollTo(0,0); });
+
+function customer(){
+  const mine = S.orders.filter(o=>o.status!=='delivered').slice(-1)[0];
+  if (S.open==='checkout') return checkout();
+  if (S.open==='pay') return pay();
+  if (S.open && S.open.startsWith('track:')) return track(S.open.slice(6));
+  if (S.open) return menu(SELLERS.find(s=>s.id===S.open));
+  const inRange = s => !s.store || trip(s).km <= s.maxKm;
+  const open = SELLERS.filter(s=>isOpen(s) && inRange(s)), closed = SELLERS.filter(s=>!isOpen(s) || !inRange(s));
+  V.innerHTML = `
+    <div class="hero"><span class="mascot" role="img" aria-label="Dali, a rice bowl in a rider helmet"></span><div><b>Gutom na? Dali, kaon na!</b><span class="tag">Hungry? Food from Malaybalay kitchens, brought by local riders.</span></div></div>
+    <label for="place">Asa ka? · Deliver to</label>
+    <select id="place" onchange="S.place=this.value;save();render()">${Object.keys(PLACES).map(p=>`<option ${p===S.place?'selected':''}>${p}</option>`).join('')}</select>
+    ${mine ? `<div class="card" onclick="go('track:${mine.id}')" style="cursor:pointer;border-color:var(--brand)"><div class="row"><b>Your order · ${mine.id}</b><span class="pill open">${label(mine.status)}</span></div><div class="note">Tap to track</div></div>`:''}
+    <h2>Bukas karon <span class="muted" style="font-size:15px">· open now</span></h2>
+    ${open.map(sellerCard).join('') || '<div class="empty">Walay bukas karon. Nobody is open right now.</div>'}
+    ${closed.length ? `<h2>Sirado <span class="muted" style="font-size:15px">· closed now</span></h2>${closed.map(sellerCard).join('')}`:''}
+    <div class="demo"><b>Test version.</b> Sample menus and prices. Payments go to a test GCash and are checked by hand.</div>`;
+}
+function sellerCard(s){ const tr = trip(s), far = s.store && tr.km > s.maxKm; const o = isOpen(s) && !far; const allDay = s.hours[0][1]===24 && s.hours[0][0]===0;
+  return `<div class="card seller" onclick="${o?`go('${s.id}')`:''}" style="${o?'':'opacity:.6;cursor:default'}">
+    <div class="em">${s.em}</div><div class="info"><div class="row"><h3>${s.name}</h3>
+    <span class="pill ${o?(allDay?'late':'open'):'closed'}">${o?(allDay?'24/7':'OPEN'):'CLOSED'}</span></div>
+    <div class="tag">${s.area} · ${hoursText(s)}</div>
+    <div class="tag">${far ? `Too far from you for the Dali Tindahan (over ${s.maxKm} km)` : `${tr.km.toFixed(1)} km · ~${tr.mins} min · delivery ${PESO(tr.fee)}, all to your rider`}</div>
+    ${!far && hotWarn(tr) ? `<div class="tag" style="color:var(--sun);font-weight:600">Long drive: hot food will likely arrive warm, not hot.</div>`:''}</div></div>`; }
+function menu(s){
+  const cartHere = S.cartSeller===s.id ? S.cart : {};
+  const count = Object.values(cartHere).reduce((a,b)=>a+b,0);
+  const items = menuOf(s); const sub = items.reduce((a,it)=>a+shown(s,it.p)*(cartHere[it.id]||0),0);
+  V.innerHTML = `<button class="back" onclick="go(null)">← Tanan · all sellers</button>
+    <div class="card"><div class="seller" style="cursor:default"><div class="em">${s.em}</div><div class="info"><h3>${s.name}</h3><div class="tag">${s.area} · ${hoursText(s)}</div>
+      <div class="tag">${trip(s).km.toFixed(1)} km to ${S.place} · ~${trip(s).mins} min · delivery ${PESO(trip(s).fee)}</div></div></div>
+      ${hotWarn(trip(s)) ? `<div class="demo" style="margin-top:10px"><b>Heads up:</b> this is about a ${trip(s).mins}-minute drive. Hot food will likely arrive warm, not hot, and fries go soft. Drinks and packed items travel fine.</div>`:''}</div>
+    <div class="card">${items.filter(it=>it.n.trim()).map(it=>`<div class="item" style="${it.out?'opacity:.5':''}">${it.img?`<img src="${esc(it.img)}" alt="" loading="lazy" style="width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--line)">`:''}<div style="flex:1;min-width:0"><b>${esc(it.n)}</b>${it.d?`<div class="tag">${esc(it.d)}</div>`:''}<div class="tag money">${PESO(shown(s,it.p))}</div></div>
+      ${it.out ? '<span class="pill closed">SOLD OUT</span>' : `<div class="qty"><button aria-label="less ${esc(it.n)}" onclick="add('${s.id}','${it.id}',-1)">−</button><span class="money" style="min-width:16px;text-align:center">${cartHere[it.id]||0}</span><button aria-label="more ${esc(it.n)}" onclick="add('${s.id}','${it.id}',1)">+</button></div>`}</div>`).join('')}</div>
+    <button class="btn" ${count?'':'disabled'} onclick="go('checkout')">Checkout · ${count} item${count===1?'':'s'} · <span class="money">${PESO(sub)}</span></button>`;
+}
+function add(sid,n,d){ if (S.cartSeller!==sid){ S.cart={}; S.cartSeller=sid; } S.cart[n]=Math.max(0,(S.cart[n]||0)+d); if(!S.cart[n]) delete S.cart[n]; save(); render(); }
+const STORE = () => SELLERS.find(x=>x.store);
+function houseOk(s){ const st = STORE(); return !s.store && isOpen(st) && trip(st).km <= st.maxKm; }
+function draft(){ const s = SELLERS.find(x=>x.id===S.cartSeller); const tr = trip(s);
+  const extras = houseOk(s) ? menuOf(STORE()).filter(it=>S.addons[it.id] && !it.out).map(it=>[it.n,it.p,S.addons[it.id]]) : [];
+  return {seller:s.id, items:menuOf(s).filter(it=>S.cart[it.id] && !it.out).map(it=>[it.n,shown(s,it.p),S.cart[it.id],it.p]), extras,
+    zone: s.at[0] < 8.0 ? 'valencia' : 'malaybalay', buy: !!s.buy, tip:S.tip, fee:tr.fee + (extras.length ? HOUSE_STOP : 0), houseStop:extras.length>0, mins:tr.mins, km:+tr.km.toFixed(1)}; }
+function addon(iid,d){ S.addons[iid] = Math.max(0,(S.addons[iid]||0)+d); if(!S.addons[iid]) delete S.addons[iid]; save(); render(); }
+function checkout(){
+  const o = draft(), t = totals(o), s = SELLERS.find(x=>x.id===o.seller);
+  V.innerHTML = `<button class="back" onclick="go('${s.id}')">← ${s.name}</button>
+    <h2>Checkout</h2>
+    <div class="card">${o.items.map(([n,p,q])=>`<div class="item"><span>${q} × ${esc(n)}</span><span class="money">${PESO(p*q)}</span></div>`).join('')}
+      ${o.extras.map(([n,p,q])=>`<div class="item"><span>${q} × ${esc(n)} <span class="tag">· Dali Tindahan</span></span><span class="money">${PESO(p*q)}</span></div>`).join('')}</div>
+    ${houseOk(s) ? `<details class="card" ${o.extras.length?'open':''}><summary style="cursor:pointer;font-weight:700">Add snacks or coffee from Dali Tindahan <span class="tag">(+${PESO(HOUSE_STOP)} rider stop)</span></summary>
+      ${menuOf(STORE()).filter(it=>it.n.trim() && !it.out).map(it=>`<div class="item"><div><b>${esc(it.n)}</b><div class="tag money">${PESO(it.p)}</div></div>
+        <div class="qty"><button aria-label="less ${esc(it.n)}" onclick="addon('${it.id}',-1)">−</button><span class="money" style="min-width:16px;text-align:center">${S.addons[it.id]||0}</span><button aria-label="more ${esc(it.n)}" onclick="addon('${it.id}',1)">+</button></div></div>`).join('')}</details>` : ''}
+    <label for="addr">Street / purok in ${S.place}</label><input id="addr" value="${S.addr}" oninput="S.addr=this.value;save()">
+    <label for="phone">Mobile number (your rider may call or text)</label><input id="phone" type="tel" inputmode="tel" placeholder="09xx xxx xxxx" value="${esc(S.phone)}" oninput="S.phone=this.value;save()">
+    <label for="note">Note for the rider</label><input id="note" placeholder="e.g. green gate, call when outside" value="${S.note}" oninput="S.note=this.value;save()">
+    <label>Tip for your rider (100% theirs)</label>
+    <div class="tips">${[0,20,50,100].map(v=>`<button class="${S.tip===v?'on':''}" onclick="S.tip=${v};save();render()">${v?PESO(v):'None'}</button>`).join('')}</div>
+    <div class="row" style="gap:8px;margin-top:8px"><span class="tag" style="white-space:nowrap">Or your own tip: ₱</span>
+      <input id="tipown" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 5" value="${[0,20,50,100].includes(S.tip)?'':S.tip}"
+        onfocus="this.select()" oninput="S.tip=Math.max(0,Math.round(+this.value||0));save()" onchange="render()" onkeydown="if(event.key==='Enter')this.blur()"></div>
+    <div class="card sum">
+      <div class="row"><span>Food</span><span class="money">${PESO(t.sub)}</span></div>
+      <div class="row"><span>Delivery · ${o.km} km, ~${o.mins} min (rider)</span><span class="money">${PESO(t.fee - (o.houseStop?HOUSE_STOP:0))}</span></div>
+      ${o.houseStop ? `<div class="row"><span>Stop at Dali Tindahan (rider)</span><span class="money">${PESO(HOUSE_STOP)}</span></div>` : ''}
+      <div class="row"><span>Tip (rider)</span><span class="money">${PESO(t.tip)}</span></div>
+      <div class="row total"><span>Total</span><span class="money">${PESO(t.total)}</span></div>
+      <div class="tag" style="margin-top:4px">Menu prices include VAT.</div></div>
+    ${o.mins > HOT_MINUTES ? `<div class="demo"><b>Long drive (~${o.mins} min).</b> Hot food will likely arrive warm, not hot. By paying you accept that.</div>`:''}
+    <button class="btn gcash" style="margin-top:10px" onclick="placeOrder('gcash')">Pay ${PESO(t.total)} with GCash</button>
+    ${t.total <= CASH_MAX
+      ? `<button class="btn ghost" style="margin-top:8px" onclick="cashOrder()">Pay cash to the rider · ${PESO(t.total)}</button>
+         <p class="note" style="text-align:center">Cash: your rider will call or text you first, then pays for your order. Have exact cash ready. If you're not there, you can't order with cash again.</p>`
+      : `<p class="note" style="text-align:center">Cash is only for orders up to ${PESO(CASH_MAX)}. This one is ${PESO(t.total)}, so pay with GCash.</p>`}`;
+}
+function pay(){
+  const t = totals(draft());
+  V.innerHTML = `<button class="back" onclick="go('checkout')">← Checkout</button>
+    <div class="card" style="text-align:center"><h3>Scan to pay ${PESO(t.total)}</h3>
+    <div class="qr" role="img" aria-label="Sample payment QR code"></div>
+    <p class="note">In the real site this is a live QR Ph code from the payment company. The order is created only when the money arrives.</p>
+    <button class="btn gcash" onclick="paid()">Simulate: payment received</button></div>`;
+}
+function cashOrder(){ placeOrder('cash'); }
+async function placeOrder(pay){
+  const okPhone = /\d{10,}/.test((S.phone||'').replace(/\D/g,''));
+  if (!okPhone){ alert('Add your mobile number so your rider can reach you.'); document.getElementById('phone')?.focus(); return; }
+  if (!S.addr.trim()){ alert('Add your street or purok so your rider can find you.'); document.getElementById('addr')?.focus(); return; }
+  const o = draft(); o.total = totals(o).total;
+  if (pay === 'cash' && o.total > CASH_MAX){ alert('Cash is only for orders up to ' + PESO(CASH_MAX) + '.'); return; }
+  Object.assign(o, {pay, phone:S.phone, addr:S.addr+', '+S.place, note:S.note});
+  const d = await act({type:'order.create', order:o}); if (!d) return;
+  S.myOrders.push(d.id); S.cart={}; S.cartSeller=null; S.addons={}; S.open='track:'+d.id; save(); await sync(true);
+}
+function riderPrepaid(id){ const o = S.orders.find(x=>x.id===id);
+  if (!S.confirmed[id]){ alert('Call, text or WhatsApp the customer first, then tap "Customer confirmed".'); return; }
+  if (!document.getElementById('agree-'+id)?.checked){ alert('Tick the box to agree to the cash rules first.'); return; }
+  if (!confirm('Did you already send ' + PESO(prepay(o)) + ' to the Dali Kaon GCash with ' + id + ' in the message?')) return;
+  act({type:'cash.claim', id, prepaid: prepay(o)}); }
+const FLOW = ['paid','cooking','ready','pickedup','delivered'];
+function label(st){ return ({payment_check:'Checking your GCash payment', prepay_check:'Cash · rider paid, being checked', cancelled:'Cancelled · payment not received', cashwait:'Cash · waiting for a rider to accept',paid:'Paid · waiting for kitchen',cooking:'Cooking',ready:'Ready · finding rider',pickedup:'On the way',delivered:'Delivered'})[st]; }
+function track(id){
+  const o = S.orders.find(x=>x.id===id); if(!o){ V.innerHTML = '<div class="empty">Loading your order…</div>'; return; }
+  const s = SELLERS.find(x=>x.id===o.seller), t = totals(o), i = FLOW.indexOf(o.status);
+  const waitingRider = o.status==='ready' && !o.rider;
+  V.innerHTML = `<button class="back" onclick="go(null)">← Home</button>
+    ${o.status==='payment_check' ? qrBox(t.total, o.id) : ''}
+    <div class="card"><div class="row"><h3>Order ${o.id}</h3><span class="pill ${o.pay==='cash'?'late':'open'}">${o.pay==='cash'?`CASH ${PESO(t.total)}`:o.status==='payment_check'?`TO PAY ${PESO(t.total)}`:`PAID ${PESO(t.total)}`}</span></div>
+    <div class="steps">${FLOW.map((f,k)=>`<i class="${k<=i?'done':''}"></i>`).join('')}</div>
+    <b>${waitingRider?'Ready · finding a rider':label(o.status)}</b>
+    <div class="note">${s.name} → ${o.addr}${o.rider?` · Rider: ${o.rider}`:''}</div></div>
+    ${o.refundDue ? `<div class="demo"><b>${PESO(o.refundDue)} is coming back to you</b>${o.pay==='cash'?' (pay that much less in cash)':' by GCash'} for items that weren't available.</div>`:''}
+    ${o.status!=='payment_check' && o.status!=='cancelled' ? chatBox(o) : ''}
+    <p class="note">This page updates by itself.</p>`;
+}
+function go(where){ S.open = where; save(); render(); scrollTo(0,0); }
+
+function seller(){
+  const s = SELLERS.find(x=>x.id===S.sellerAs), open = isOpen(s);
+  const mine = S.orders.filter(o=>o.seller===s.id && !['delivered','cashwait'].includes(o.status));  // cash orders reach the kitchen only after the rider has paid
+  const done = S.orders.filter(o=>o.seller===s.id && o.status==='delivered');
+  const earned = S.orders.filter(o=>o.seller===s.id && o.status!=='cashwait').reduce((a,o)=>a+totals(o).sellerGets,0);
+  const inf = (S.info||{})[s.id] || {};
+  V.innerHTML = `${S.me.role==='owner' ? `<label for="as">Viewing as (owner)</label><select id="as" onchange="S.sellerAs=this.value;save();render()">${SELLERS.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${x.name}</option>`).join('')}</select>` : `<h2>${s.name}</h2>`}
+    <div style="margin-top:12px"><button class="toggle ${open?'on':'off'}" onclick="act({type:'closed.set', seller:'${s.id}', closed:${open}})">${open?'Bukas · taking orders':'Sirado · not taking orders'}<span>${open?'ON':'OFF'}</span></button></div>
+    <div class="split" style="margin-top:10px"><div class="stat"><span class="tag">Today so far · paid to your GCash tonight at ${PAYOUT_TIME}</span><b class="money">${PESO(earned)}</b></div>
+      <div class="stat"><span class="tag">Monthly fee</span><b>₱0</b></div></div>
+    <div class="tips" style="margin-top:14px"><button class="${S.sellerTab==='orders'?'on':''}" onclick="S.sellerTab='orders';save();render()">Orders${mine.length?` (${mine.length})`:''}</button>
+      <button class="${S.sellerTab==='menu'?'on':''}" onclick="S.sellerTab='menu';save();render()">My menu</button></div>
+    ${S.sellerTab==='menu' ? menuEditor(s) : `<h2>Orders</h2>
+    ${mine.map(o=>{ const t=totals(o); return `<div class="card"><div class="row"><b>${o.id}</b><span class="pill open">${label(o.status)}</span></div>
+      ${itemsWithOut(o, ['paid','cooking'].includes(o.status))}
+      <div class="note">${s.store ? 'Our own stock: hand it to the rider.' : s.buy ? `Rider pays the counter ${PESO(t.sellerGets)}.` : `You receive <b class="money">${PESO(t.sellerGets)}</b> (menu ${PESO(t.main)} less your ${Math.round(s.disc*100)}% Dali Kaon discount). Customer already paid. Added to tonight's ${PAYOUT_TIME} GCash payout.`}</div>
+      <div style="margin-top:10px">${o.status==='paid'?`<button class="btn small" onclick="step('${o.id}','cooking')">Accept · start cooking</button>`:
+        o.status==='cooking'?`<button class="btn small" onclick="step('${o.id}','ready')">Ready for pickup</button>`:
+        `<span class="note">${o.rider?`${o.rider} is on it`:'Waiting for a rider'}</span>`}</div></div>`; }).join('') || '<div class="empty">No orders yet. New paid orders show up here.</div>'}
+    ${done.length?`<p class="note">${done.length} delivered today.</p>`:''}
+    <label for="gc">Your GCash number for the nightly payout</label><input id="gc" type="tel" value="${esc(inf.gcash||'')}" placeholder="09xx xxx xxxx" onchange="act({type:'info.set', seller:'${s.id}', gcash:this.value, gname:'${esc(s.name)}'})">`}`;
+}
+
+// ---------- The seller's menu: tap, type, done. Saves as you type. ----------
+function menuEditor(s){
+  const items = menuOf(s);
+  return `<p class="note" style="margin:12px 0 4px">Tap any word or price to change it. It saves by itself and customers see it right away.</p>
+    ${items.map(it=>`<div class="card" style="${it.out?'opacity:.75':''}">
+      <div class="row" style="gap:10px;align-items:center;margin-bottom:8px">
+        ${it.img?`<img src="${esc(it.img)}" alt="" style="width:72px;height:72px;border-radius:12px;object-fit:cover">`:`<div style="width:72px;height:72px;border-radius:12px;background:var(--line);display:grid;place-items:center;font-size:26px">📷</div>`}
+        <label class="btn small ghost" style="flex:1;text-align:center;margin:0;cursor:pointer">${it.img?'Change photo':'Add photo'}
+          <input type="file" accept="image/*" style="display:none" onchange="photo('${s.id}','${it.id}',this.files[0])"></label></div>
+      <input aria-label="Item name" value="${esc(it.n)}" placeholder="Item name" style="font-weight:700;font-size:16px" oninput="edit('${s.id}','${it.id}','n',this.value)">
+      <input aria-label="Description" value="${esc(it.d)}" placeholder="Short description (optional)" style="margin-top:6px" oninput="edit('${s.id}','${it.id}','d',this.value)">
+      <div class="row" style="margin-top:8px;gap:8px">
+        <div style="display:flex;align-items:center;gap:6px;flex:1"><b>₱</b><input aria-label="Price" type="number" inputmode="numeric" min="0" value="${it.p}" style="max-width:110px" onfocus="this.select()" oninput="edit('${s.id}','${it.id}','p',+this.value||0)"></div>
+        <button class="btn small ${it.out?'':'ghost'}" style="${it.out?'background:var(--red);color:#fff':''}" onclick="edit('${s.id}','${it.id}','out',${!it.out});render()">${it.out?'Sold out · tap to bring back':'Available · tap if sold out'}</button>
+      </div>
+      <button class="back" style="padding-top:8px;color:var(--muted);font-weight:500" onclick="removeItem('${s.id}','${it.id}')">Remove item</button>
+    </div>`).join('')}
+    <button class="btn ghost" onclick="addItem('${s.id}')">+ Add an item</button>
+    <p class="note" id="saved" style="text-align:center;min-height:20px"></p>`;
+}
+let savedTimer;
+// Shrink the photo on the phone (max 800px JPEG) so it uploads fast on mobile data.
+async function photo(sid, iid, file){
+  if (!file) return;
+  const img = await createImageBitmap(file).catch(()=>null); if (!img){ alert("Couldn't read that photo."); return; }
+  const k = Math.min(1, 800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const d = await act({type:'photo.put', seller:sid, data:c.toDataURL('image/jpeg', .78)}); if (!d) return;
+  const it = S.menus[sid].find(x=>x.id===iid); it.img = d.url; pushMenu(sid); render();
+}
+let menuTimer;
+function pushMenu(sid){ MENU_DIRTY = Date.now(); clearTimeout(menuTimer); menuTimer = setTimeout(()=>act({type:'menu.set', seller:sid, menu:S.menus[sid]}), 700); }
+function edit(sid, iid, k, v){ const it = S.menus[sid].find(x=>x.id===iid); it[k] = v; pushMenu(sid);
+  const el = document.getElementById('saved'); if (el){ el.textContent = 'Saved ✓'; clearTimeout(savedTimer); savedTimer = setTimeout(()=>el.textContent='', 1200); } }
+function addItem(sid){ S.menus[sid].push({id:sid+'-'+Date.now().toString(36), n:'', p:0, d:'', out:false}); pushMenu(sid); render();
+  const ins = document.querySelectorAll('input[aria-label="Item name"]'); ins[ins.length-1]?.focus(); }
+function removeItem(sid, iid){ if (!confirm('Remove this item from your menu?')) return; S.menus[sid] = S.menus[sid].filter(x=>x.id!==iid); pushMenu(sid); render(); }
+function step(id, st, extra){
+  if (extra && extra.rider) return act({type:'rider.step', id, step:'accept'});
+  if (st==='pickedup' || st==='delivered') return act({type:'rider.step', id, step:st});
+  return act({type:'seller.step', id, to:st}); }
+
+function rider(){
+  const avail = S.orders.filter(o=>o.status==='ready' && !o.rider);
+  const cashJobs = S.orders.filter(o=>o.status==='cashwait');
+  const mine = S.orders.filter(o=>o.rider===S.riderName && o.status!=='delivered');
+  const earned = S.orders.filter(o=>o.rider===S.riderName && o.status==='delivered').reduce((a,o)=>a+totals(o).rider,0);
+  V.innerHTML = `<div style="margin-top:14px"><button class="toggle ${S.riderOn?'on':'off'}" onclick="S.riderOn=!S.riderOn;save();render()">${S.riderOn?'Nagtrabaho ko · I’m working':'Off · not taking jobs'}<span>${S.riderOn?'ON':'OFF'}</span></button></div>
+    <div class="split" style="margin-top:10px"><div class="stat"><span class="tag">Earned today (fees + tips)</span><b class="money">${PESO(earned)}</b></div>
+      <div class="stat"><span class="tag">Cash to collect now</span><b class="money">${PESO(mine.filter(o=>o.pay==='cash').reduce((a,o)=>a+totals(o).total,0))}</b></div></div>
+    ${mine.map(o=>{ const s=SELLERS.find(x=>x.id===o.seller), t=totals(o); return `<div class="card" style="border-color:var(--brand)"><div class="row"><b>${o.id} · ${s.name}</b><span class="money"><b>${PESO(t.rider)}</b></span></div>
+      <div class="note">Pick up: ${s.area}<br>Drop off: ${o.addr}${o.note?` · “${o.note}”`:''}
+        ${o.pay==='cash'?`<br><b style="color:var(--sun)">Collect ${PESO(t.total)} cash</b> (you already sent ${PESO(o.prepaid)}; you keep all of it)`:''}</div>
+      <div style="margin-top:8px">${itemsWithOut(o, s.buy && ['ready','pickedup','paid','cooking'].includes(o.status))}</div>
+      ${s.buy ? '<p class="tag">If something isn\'t available at the counter, tap “Not available” and message the customer for a swap.</p>' : ''}
+      ${contact(o.phone)}
+      ${chatBox(o)}
+      <div style="margin-top:10px">${o.status==='prepay_check'?`<span class="note">Checking your GCash. The kitchen starts as soon as it's confirmed.</span>`:['paid','cooking'].includes(o.status)?`<span class="note">Kitchen is cooking. You'll get an alert when it's ready.</span>`:
+        o.status==='ready'?`<button class="btn small" onclick="step('${o.id}','pickedup')">Picked up</button>`:`<button class="btn small" onclick="step('${o.id}','delivered')">Delivered</button>`}</div></div>`; }).join('')}
+    ${S.riderOn && cashJobs.length ? `<h2 style="color:var(--sun)">Cash jobs</h2>` + cashJobs.map(o=>{ const s=SELLERS.find(x=>x.id===o.seller), t=totals(o), pre=prepay(o); return `<div class="card" style="border-color:var(--sun)">
+      <div class="row"><b>${s.name} · CASH</b><span class="money"><b>${PESO(t.rider)}</b></span></div>
+      <div class="note">${s.area} → ${o.addr} · ${o.km} km</div>
+      <div class="demo" style="margin-top:8px"><b>Cash rules</b><br>
+        1. <b>Call, text or WhatsApp the customer first</b> and make sure they're home with ${PESO(t.total)} cash.<br>
+        2. Then send <b>${PESO(pre)}</b> by GCash. Nothing is cooked until it clears.<br>
+        3. Collect <b>${PESO(t.total)}</b> cash at the door and keep all of it: your ${PESO(pre)} back plus your ${PESO(t.rider)}.<br>
+        4. If the customer doesn't pay, that's your loss, not Dali Kaon's or the kitchen's. We ban no-show customers from cash.</div>
+      <div class="row" style="margin-top:10px;gap:8px">
+        <a class="btn small ghost" style="text-align:center;text-decoration:none;flex:1" href="tel:${esc((o.phone||'').replace(/[^\d+]/g,''))}">Call</a>
+        <a class="btn small ghost" style="text-align:center;text-decoration:none;flex:1" href="sms:${esc((o.phone||'').replace(/[^\d+]/g,''))}">Text</a>
+        <a class="btn small ghost" style="text-align:center;text-decoration:none;flex:1" href="${wa(o.phone)}" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn small ${S.confirmed[o.id]?'':'ghost'}" style="flex:2" onclick="S.confirmed['${o.id}']=true;save();render()">${S.confirmed[o.id]?'Customer confirmed ✓':'Customer confirmed'}</button></div>
+      <div class="note">${esc(o.phone||'')}</div>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:500;margin-top:10px"><input type="checkbox" id="agree-${o.id}" style="width:auto"> I agree to the cash rules</label>
+      ${S.confirmed[o.id] ? qrBox(pre, o.id) : ''}
+      <button class="btn small gcash" style="margin-top:8px" ${S.confirmed[o.id]?'':'disabled'} onclick="riderPrepaid('${o.id}')">I sent ${PESO(pre)} · take the job</button></div>`; }).join('') : ''}
+    <h2>Jobs near you</h2>
+    ${!S.riderOn?'<div class="empty">Turn on “I’m working” to see jobs.</div>':
+      avail.map(o=>{ const s=SELLERS.find(x=>x.id===o.seller), t=totals(o); return `<div class="card"><div class="row"><b>${s.name}</b><span class="money"><b>${PESO(t.rider)}</b></span></div>
+        <div class="note">${PESO(o.fee)} delivery (${o.km} km, ~${o.mins} min) + ${PESO(o.tip)} tip, all yours, paid to your GCash<br>${o.houseStop?`<b>First stop: our house</b> for ${o.extras.map(([n,p,q])=>q+' × '+esc(n)).join(', ')} (+${PESO(HOUSE_STOP)})<br>`:''}${s.store?'Pick up at our house: ':''}${s.area} → ${o.addr}${s.buy?`<br><b>Buy at the counter: ${PESO(t.sellerGets)}</b>, sent to your GCash before you go. Snap the receipt.`:''}</div>
+        <div style="margin-top:10px"><button class="btn small" onclick="step('${o.id}','ready',{rider:S.riderName})">Accept job</button></div></div>`; }).join('') || '<div class="empty">No jobs yet. Orders appear when the kitchen marks them ready.</div>'}`;
+}
+
+function boss(){
+  if (S.me.role !== 'owner'){ V.innerHTML = '<div class="empty">Owner only.</div>'; return; }
+  const live = S.orders.filter(o=>!['payment_check','cashwait','prepay_check','cancelled'].includes(o.status));
+  const all = live, t = all.map(money);
+  const sum = k => t.reduce((a,x)=>a+x[k],0);
+  const checks = S.orders.filter(o=>['payment_check','prepay_check'].includes(o.status));
+  const owed = {}; S.orders.filter(o=>o.status==='delivered' && !o.sellerPaid && !o.buy).forEach(o=>{ const g = totals(o).sellerGets; if (g>0) owed[o.seller]=(owed[o.seller]||0)+g; });
+  const counter = S.orders.filter(o=>o.buy && o.rider && !o.counterSent && ['ready','pickedup'].includes(o.status) && o.pay!=='cash');
+  V.innerHTML = `<h2>Check GCash</h2>
+    ${checks.map(o=>{ const amt = o.status==='payment_check' ? totals(o).total : o.prepaid; return `<div class="card" style="border-color:var(--gcash)">
+      <div class="row"><b>${o.id}</b><b class="money">${PESO(amt)}</b></div>
+      <div class="note">${o.status==='payment_check' ? 'Customer says they paid' : `Rider ${esc(o.rider)} says they sent the cash-order part`} · look for “${o.id}” in the GCash message</div>
+      <div class="row" style="margin-top:8px;gap:8px"><button class="btn small" style="flex:1" onclick="act({type:'payment.ok', id:'${o.id}'})">Received ✓</button>
+        <button class="btn small ghost" style="flex:1" onclick="if(confirm('Mark ${o.id} as NOT received?')) act({type:'payment.no', id:'${o.id}'})">Not received</button></div></div>`; }).join('') || '<div class="empty">Nothing to check.</div>'}
+    ${S.orders.filter(o=>o.refundDue>0).length ? `<h2>Refunds to send</h2>` + S.orders.filter(o=>o.refundDue>0).map(o=>`<div class="card"><div class="row"><b>${o.id}</b><b class="money">${PESO(o.refundDue)}</b></div>
+      <div class="note">${o.pay==='cash' ? 'Cash order: rider collects less, nothing to send.' : 'Send back to the customer\'s GCash ' + esc(o.phone||'')}</div>
+      <button class="btn small" style="margin-top:8px" onclick="act({type:'refund.mark', id:'${o.id}'})">${o.pay==='cash'?'OK':'I refunded it'}</button></div>`).join('') : ''}
+    ${counter.length ? `<h2>Send riders counter money</h2>` + counter.map(o=>{ const s=SELLERS.find(x=>x.id===o.seller); return `<div class="card"><div class="row"><b>${o.id} · ${s.name}</b><b class="money">${PESO(totals(o).sellerGets)}</b></div>
+      <div class="note">${esc(o.rider)} pays the counter with this. Send it to their GCash now.</div>
+      <button class="btn small" style="margin-top:8px" onclick="act({type:'counter.sent', id:'${o.id}'})">I sent it</button></div>`; }).join('') : ''}
+    <h2>Pay restaurants tonight</h2>
+    ${Object.keys(owed).map(sid=>{ const s = SELLERS.find(x=>x.id===sid), inf=(S.info||{})[sid]||{}; return `<div class="card"><div class="row"><b>${s.name}</b><b class="money">${PESO(owed[sid])}</b></div>
+      <div class="note">GCash: ${esc(inf.gcash||'not set yet')}</div>
+      <button class="btn small" style="margin-top:8px" onclick="if(confirm('Did you send ${PESO(owed[sid])} to ${esc(s.name)}?')) act({type:'payout.mark', seller:'${sid}'})">I sent it</button></div>`; }).join('') || '<div class="empty">Nothing owed right now.</div>'}
+    <h2>Taxes and fees</h2>
+    <div class="card">
+      <label for="tx">Tax status</label>
+      <select id="tx" onchange="S.tax.mode=this.value;save();render()">
+        <option value="nonvat" ${S.tax.mode==='nonvat'?'selected':''}>Not VAT-registered: 3% percentage tax on our income</option>
+        <option value="vat" ${S.tax.mode==='vat'?'selected':''}>VAT-registered: 12% VAT on our income</option></select>
+      <label for="pf">Payment company fee (%)</label>
+      <input id="pf" type="number" step="0.1" min="0" value="${S.tax.fee}" onchange="S.tax.fee=+this.value||0;save();render()">
+      <p class="tag">0 while testing with a personal GCash. About 2.3% for GCash through a payment company.</p>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600"><input type="checkbox" style="width:auto" ${S.tax.wh?'checked':''} onchange="S.tax.wh=this.checked;save();render()"> Withhold 0.5% from restaurant payouts (BIR e-marketplace rule, check with an accountant)</label>
+      <p class="tag" style="margin-top:6px">Menu prices already include VAT; restaurants handle their own. These numbers are estimates until an accountant confirms them.</p></div>
+    <h2>Dali Kaon money</h2>
+    <div class="split"><div class="stat"><span class="tag">Customers paid</span><b class="money">${PESO(sum('total'))}</b></div>
+      <div class="stat"><span class="tag">Dali Kaon gross</span><b class="money">${PESO(sum('hatod'))}</b></div>
+      <div class="stat"><span class="tag">Payment fees</span><b class="money">${PESO(sum('payFee'))}</b></div>
+      <div class="stat"><span class="tag">Tax (${S.tax.mode==='vat'?'12% VAT':'3%'})</span><b class="money">${PESO(sum('tax'))}</b></div>
+      <div class="stat" style="background:var(--go-soft)"><span class="tag">Dali Kaon actually keeps</span><b class="money">${PESO(sum('net'))}</b></div>
+      <div class="stat"><span class="tag">Owed to sellers · paid daily at ${PAYOUT_TIME}</span><b class="money">${PESO(sum('sellerGets'))}</b></div>
+      <div class="stat"><span class="tag">Paid to riders</span><b class="money">${PESO(sum('rider'))}</b></div></div>
+    <div class="card"><h3>How every peso moves</h3>
+      <p class="note">Customer pays menu price + delivery + tip by GCash, up front. Seller is paid the menu price minus their Dali Kaon discount (10–20%), once a day at ${PAYOUT_TIME} by GCash, for every order since the last payout. Rider gets 100% of the delivery fee and 100% of tips. Dali Kaon keeps the discount. Delivery fee follows the drive: ₱20 minimum, about ₱7 per km after the first. Dali Tindahan items (our own stock at the house) are ours, so we keep the item price. If a restaurant order also grabs Dali Tindahan items, the rider gets an extra ₱30 for the stop; a store-only order just pays the normal delivery fee. Cash orders (up to ₱500 only): the rider calls or texts the customer first, then must send Dali Kaon everything that isn't theirs by GCash; only then does the kitchen get the order. The rider collects the cash and keeps it, so Dali Kaon is always paid first. Non-partner places ("we buy it for you"): the rider gets the exact counter price in GCash before going in, the customer pays +20%, and we keep that 20%. No cash anywhere, so nothing can go missing.</p></div>
+    <h2>Orders</h2>
+    ${all.map((o,k)=>`<div class="card"><div class="row"><b>${o.id}</b><span class="tag">${label(o.status)}</span></div>
+      <div class="note money">Paid ${PESO(t[k].total)} → seller ${PESO(t[k].sellerNet)}${t[k].wh?` (−${PESO(t[k].wh)} withheld)`:''} · rider ${PESO(t[k].rider)} · Dali Kaon ${PESO(t[k].hatod)} − fee ${PESO(t[k].payFee)} − tax ${PESO(t[k].tax)} = <b>${PESO(t[k].net)}</b></div></div>`).reverse().join('') || '<div class="empty">No orders yet. Place one as a customer.</div>'}
+    <button class="btn ghost" style="margin-top:16px" onclick="if(confirm('Delete ALL test orders?')) act({type:'reset'})">Clear all test orders</button>
+    <button class="back" onclick="S.pins={seller:'',rider:'',boss:''};save();sync(true)">Sign out of PINs on this phone</button>`;
+}
+render(); sync(true);
+</script>
+</body>
+</html>

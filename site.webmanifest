@@ -1,0 +1,13 @@
+{
+  "name": "Tahip",
+  "short_name": "Tahip",
+  "description": "Single-estate cacao and coffee from Malaybalay, Bukidnon.",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#14311F",
+  "background_color": "#FBFAF6",
+  "display": "standalone",
+  "start_url": "/"
+}

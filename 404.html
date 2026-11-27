@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found — Tahip</title>
+<meta name="robots" content="noindex">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14311F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&display=swap">
+
+<style>
+:root{
+  --ink:#14201A;
+  --green:#1F4A34;
+  --green-deep:#14311F;
+  --cream:#F6F3E9;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--green-deep);color:var(--cream);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem 1.5rem;position:relative;overflow:hidden;
+}
+
+/* the same highlands, gone quiet */
+.bg{position:absolute;inset:0;z-index:0}
+.bg img{width:100%;height:100%;object-fit:cover;opacity:.34;filter:saturate(.85)}
+.bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 50% 40%, rgba(20,49,31,.42) 0%, rgba(20,49,31,.88) 68%, rgba(20,49,31,.97) 100%),
+    linear-gradient(to bottom, rgba(20,49,31,.5), rgba(20,49,31,.72));
+}
+
+.wrap{position:relative;z-index:1;text-align:center;max-width:34rem}
+
+.bean{width:78px;height:auto;color:var(--cream)}
+@media (min-width:48rem){.bean{width:92px}}
+
+.wordmark{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.7rem,6vw,2.4rem);
+  line-height:.95;letter-spacing:.3em;text-indent:.3em;
+  margin:1.15rem 0 0;color:var(--cream);
+  text-shadow:0 1px 30px rgba(20,49,31,.55);
+}
+
+.label{
+  font-size:.64rem;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(246,243,233,.62);font-weight:500;text-indent:.34em;
+  margin:2.9rem 0 0;
+}
+
+h1{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(1.8rem,6.2vw,2.9rem);
+  line-height:1.16;letter-spacing:-.01em;
+  margin:1.1rem 0 0;color:var(--cream);
+}
+
+p{
+  font-size:.98rem;line-height:1.72;margin:1.15rem auto 0;
+  max-width:27rem;color:rgba(246,243,233,.74);
+}
+
+.rule{
+  width:34px;height:1px;background:rgba(246,243,233,.3);
+  margin:2.4rem auto 0;border:0;
+}
+
+.back{
+  display:inline-block;margin-top:2.4rem;
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+  color:var(--cream);text-decoration:none;
+  padding-bottom:.42rem;border-bottom:1px solid rgba(246,243,233,.34);
+  transition:border-color .25s ease, opacity .25s ease;
+}
+.back:hover,.back:focus-visible{border-bottom-color:var(--cream);opacity:.86}
+.back:focus-visible{outline:2px solid rgba(246,243,233,.6);outline-offset:6px}
+
+.foot{
+  margin-top:3.4rem;font-size:.7rem;letter-spacing:.02em;
+  color:rgba(246,243,233,.42);
+}
+.foot a{color:rgba(246,243,233,.62)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <img src="images/wide-valley-mist.jpg" alt="" aria-hidden="true">
+</div>
+
+<main class="wrap">
+  <svg class="bean" viewBox="0 0 132 152" role="img" aria-label="Tahip">
+    <path d="M66,4 C97,4 128,32 128,76 C128,120 97,148 66,148 C35,148 4,120 4,76 C4,32 35,4 66,4 Z"
+          fill="currentColor"/>
+    <g fill="#14311F">
+      <ellipse cx="40" cy="88" rx="4.4" ry="6.8" transform="rotate(-38 40 88)"/>
+      <ellipse cx="53" cy="76" rx="4.7" ry="7.2" transform="rotate(-20 53 76)"/>
+      <ellipse cx="66" cy="70" rx="5" ry="7.6"/>
+      <ellipse cx="79" cy="76" rx="4.7" ry="7.2" transform="rotate(20 79 76)"/>
+      <ellipse cx="92" cy="88" rx="4.4" ry="6.8" transform="rotate(38 92 88)"/>
+    </g>
+  </svg>
+
+  <div class="wordmark">TAHIP</div>
+
+  <p class="label">404 — Not found</p>
+
+  <h1>Lifted away with the husk.</h1>
+
+  <p>
+    The page you were looking for isn&rsquo;t here. It may have moved,
+    or it may never have been. Everything we have is on the front page.
+  </p>
+
+  <hr class="rule">
+
+  <a class="back" href="/">Back to the beginning</a>
+
+  <p class="foot">
+    Malaybalay, Bukidnon &middot; <a href="mailto:hello@drinktahip.com">hello@drinktahip.com</a>
+  </p>
+</main>
+
+</body>
+</html>
